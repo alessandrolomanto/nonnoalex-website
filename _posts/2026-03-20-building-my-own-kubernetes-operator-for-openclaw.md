@@ -5,7 +5,7 @@ slot: operator
 title: Building My Own Kubernetes Operator for OpenClaw
 ---
 
-I've been playing with [OpenClaw](https://openclaw.ai/), an open-source AI agent platform, and I really liked how easy it was to spin it up with Docker Compose. But I wanted more — I wanted it to run on Kubernetes, managed declaratively, with a single YAML file. So I built my own operator.
+I've been playing with [OpenClaw](https://openclaw.ai/), an open-source AI agent platform, and I liked how easy it was to start with Docker Compose. But I wanted to run it on Kubernetes, from a single YAML file. So I built my own operator.
 
 ---
 
@@ -13,11 +13,11 @@ I've been playing with [OpenClaw](https://openclaw.ai/), an open-source AI agent
 
 Could I just write a bunch of Kubernetes manifests and call it a day? Sure. But where's the fun in that?
 
-An operator watches a Custom Resource and reconciles the actual state of the cluster to match the desired state. If something drifts, it fixes it. If you change the config, it rolls out the update. It's the Kubernetes-native way to manage stateful applications — and it's a great study project if you want to really understand how controllers work under the hood.
+An operator watches a Custom Resource and reconciles the actual state of the cluster to match the desired state. If something drifts, it fixes it. If you change the config, it rolls out the update. It's also a good study project if you want to understand how controllers work.
 
 ## What the Operator Does
 
-You write one YAML — an `OpenClawInstance` — and the operator takes care of everything:
+You write one YAML, an `OpenClawInstance`, and the operator creates:
 
 - **ConfigMap** with your `openclaw.json` (with smart merge so agents don't lose runtime changes)
 - **PersistentVolumeClaims** for data and Ollama models
@@ -25,8 +25,6 @@ You write one YAML — an `OpenClawInstance` — and the operator takes care of 
 - **Gateway StatefulSet** with init containers that install tools via `apt-get`
 - **CLI sidecar** for interactive TUI access
 - **Services** to expose everything inside the cluster
-
-One CR in, full stack out.
 
 ## Installing the Operator
 
@@ -99,7 +97,7 @@ kubectl get openclawinstance
 # my-agent   Running   True    my-agent.default.svc:18789     2m
 ```
 
-The operator created everything — ConfigMap, PVCs, Ollama StatefulSet with its Service, the Gateway StatefulSet with init containers, and the CLI sidecar. All managed, all reconciled.
+The operator created the ConfigMap, the PVCs, the Ollama StatefulSet with its Service, and the Gateway StatefulSet with its init containers and CLI sidecar. If one of them drifts, it puts it back.
 
 ## Accessing the CLI and onboard
 
@@ -109,11 +107,11 @@ The CLI sidecar sits inside the gateway pod, sharing the same network and volume
 kubectl exec -it my-agent-0 -c cli -- openclaw onboard
 ```
 
-From here you get the full OpenClaw TUI — create agents, chat, manage workspaces. The tools you specified in the CR (`jq`, `curl`) are available too, installed at boot by the init container. Are important because you can create custom skill for your agent and in the official docker image you don't find it and you can't install it without a custom Dockerfile.
+From here you get the full OpenClaw TUI, where you create agents, chat and manage workspaces. The tools you specified in the CR (`jq`, `curl`) are available too, installed at boot by the init container. You need them if you write custom skills for your agent. The official Docker image doesn't include them, and without the init container you would need a custom Dockerfile.
 
 ## Interacting with Ollama
 
-Ollama runs as a separate StatefulSet with its own PVC for model persistence. The gateway is already configured to talk to it at `http://my-agent-ollama:11434` — no extra config needed. You have two options for using models.
+Ollama runs as a separate StatefulSet with its own PVC for model persistence. The gateway is already configured to talk to it at `http://my-agent-ollama:11434`. You have two options for using models.
 
 ### Using cloud models
 
@@ -129,7 +127,7 @@ Then pull a cloud model:
 kubectl exec -it my-agent-ollama-0 -- ollama pull minimax-m2.7:cloud
 ```
 
-Cloud models run remotely — your Ollama pod just acts as a proxy, so no GPU or extra memory is required on your cluster.
+Cloud models run remotely. Your Ollama pod only proxies the requests, so your cluster needs no GPU or extra memory.
 
 ### Using local models
 
@@ -139,7 +137,7 @@ If your nodes have enough resources (or a GPU), you can run models locally:
 kubectl exec -it my-agent-ollama-0 -- ollama pull llama3.2
 ```
 
-The model gets stored on the PVC, so it survives pod restarts. Keep in mind that local models need enough memory on the node — the `ollama.resources` section in the CR is where you set those limits.
+The model gets stored on the PVC, so it survives pod restarts. Keep in mind that local models need enough memory on the node. You set those limits in the `ollama.resources` section of the CR.
 
 ## Using the Dashboard
 
@@ -155,7 +153,7 @@ Then grab the authentication token from the CLI sidecar:
 kubectl exec -it my-agent-0 -c cli -- openclaw dashboard
 ```
 
-This prints a URL with the token — something like `http://localhost:18789/dashboard?token=...`. Open it in your browser and you're in. From the dashboard you can create agents, configure models, manage workspaces, and monitor running sessions — all without touching the terminal.
+This prints a URL with the token, something like `http://localhost:18789/dashboard?token=...`. Open it in your browser and you're in. From the dashboard you can create agents, configure models, manage workspaces, and watch running sessions.
 
 ![OpenClaw Dashboard](/assets/images/openclaw-dashboard.png)
 
@@ -167,7 +165,7 @@ Ollama runs as a separate StatefulSet with its own PVC for model persistence. Yo
 kubectl exec -it my-agent-ollama-0 -- ollama pull llama3.2
 ```
 
-The model gets stored on the PVC, so it survives pod restarts. The gateway is already configured to talk to Ollama at `http://my-agent-ollama:11434` — no extra config needed.
+The model gets stored on the PVC, so it survives pod restarts. The gateway is already configured to talk to Ollama at `http://my-agent-ollama:11434`.
 
 The full source is on GitHub: [alessandrolomanto/openclaw-operator](https://github.com/alessandrolomanto/openclaw-operator)
 

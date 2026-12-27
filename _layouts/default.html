@@ -27,6 +27,7 @@
       <ul>
         <li><a href="/blog/"{% if page.url contains '/blog/' or page.layout == 'post' %} aria-current="page"{% endif %}>Notes</a></li>
         <li><a href="/about/"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a></li>
+        <li><a href="/lab/"{% if page.url contains '/lab/' %} aria-current="page"{% endif %}>Lab</a></li>
         <li><a href="/contact/"{% if page.url == '/contact/' %} aria-current="page"{% endif %}>Contact</a></li>
       </ul>
     </nav>
@@ -37,16 +38,16 @@
   </main>
 
   <footer class="site-footer">
-    <div class="wrap">
-      <span>&copy; {{ site.time | date: '%Y' }} Alessandro Lo Manto</span>
-      <ul>
-        <li><a href="/about/">About</a></li>
-        <li><a href="/contact/">Contact</a></li>
-        <li><a href="/privacy/">Privacy</a></li>
-        <li><a href="/atom.xml">Feed</a></li>
-        <li><a href="/llms.txt">llms.txt</a></li>
-      </ul>
-    </div>
+    <svg class="foot-logo" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M26,10v-8h10v8zM61,13v28h-7.5v-20.5h-6.37l-3.62,14.5h-25l-2.5,-11l-11,-11zM18,44v-6h26v6zM19,47h24l6,15h-36z"/><circle cx="31" cy="54.5" r="4.5" fill="var(--led)"/></svg>
+    <p class="foot-line">Go to bed. The coffee's on.</p>
+    <ul>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/contact/">Contact</a></li>
+      <li><a href="/privacy/">Privacy</a></li>
+      <li><a href="/atom.xml">Feed</a></li>
+      <li><a href="/llms.txt">llms.txt</a></li>
+    </ul>
+    <p>&copy; {{ site.time | date: '%Y' }} Alessandro Lo Manto. The photos are generated, and don't show my machines.</p>
   </footer>
 </body>
 </html>

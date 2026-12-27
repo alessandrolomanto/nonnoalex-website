@@ -1,0 +1,23 @@
+---
+layout: default
+title: Lab
+description: AI infrastructure experiments by Alessandro Lo Manto, with the setup, the data and the trade-off.
+permalink: /lab/
+---
+{%- assign experiments = site.pages | where: "layout", "experiment" | sort: "experiment" | reverse -%}
+<header class="wrap page-head">
+  <p class="label">Rack 02 · {{ experiments | size }} in service</p>
+  <h1>Lab</h1>
+  <p>I test AI infrastructure on my own machines. Each experiment has the data, what got worse, and what I did not test.</p>
+</header>
+<div class="wrap">
+  {% include photo.html name="server" w="1600" h="900" class="wide lab-photo" eager="1" alt="An open rack server with two graphics cards on a workbench" caption="Generated image, not the machine I test on. Each experiment lists its real hardware." %}
+  <div class="rack notes-rack">
+    <ol class="units" aria-label="Experiments">
+      {%- for e in experiments %}
+      {%- assign d = e.date | date: "%Y.%m.%d" -%}{%- assign s = "experiment " | append: e.experiment | append: " · " | append: e.slot %}
+      <li>{% include unit.html title=e.title url=e.url workload=e.workload slot=s meta=d live="1" i=forloop.index0 %}</li>
+      {%- endfor %}
+    </ol>
+  </div>
+</div>

@@ -1,0 +1,3 @@
+experiment,date,runtime,concurrent_clients,slots,context_per_slot_tokens,faster_request_mean_s,slower_request_mean_s,http_errors,case,rounds,warmup_rounds,requests_after_warmup
+02,2026-12-16,llama.cpp,2,1,8192,1.4848190,2.9637046,0,02B,10,1,18
+02,2026-12-16,llama.cpp,2,2,4096,1.6556532,1.6558084,0,02C,10,1,18

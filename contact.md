@@ -4,12 +4,13 @@ title: Contact
 description: Public contact routes for Alessandro Lo Manto and the NonnoAlex website.
 permalink: /contact/
 markdown_variant: true
+photo: { name: cup, w: 720, h: 900, alt: "A chipped white enamel mug with the moka pot logo" }
 ---
 
-The best public contact routes for Alessandro Lo Manto are [GitHub](https://github.com/alessandrolomanto) and [LinkedIn](https://www.linkedin.com/in/alessandro-lo-manto-8aab34a9/). Use GitHub when the message concerns source code, a reproducible technical problem, or a correction to material published on this site. Use LinkedIn for professional introductions, speaking invitations, and collaboration proposals that do not belong in a public repository.
+Use [GitHub](https://github.com/alessandrolomanto) for anything about code, or to tell me something on this site is wrong. Use [LinkedIn](https://www.linkedin.com/in/alessandro-lo-manto-8aab34a9/) for introductions, talks and work.
 
-When reporting a technical issue, include the affected page or repository URL, what you expected, what happened, and the smallest reproducible example you can provide. Do not put credentials, private keys, access tokens, personal records, or confidential company information in a public GitHub issue. Send sensitive professional context through a private channel instead.
+If you're reporting a problem, send the page or repository URL, what you expected, what happened, and the smallest example that reproduces it. GitHub issues are public, so leave out passwords, keys, personal data and anything your company wouldn't want there.
 
-NonnoAlex does not currently provide a contact form, support desk, telephone support line, guaranteed response time, or emergency incident-response service. Messages about Osmosis products, accounts, transactions, or customer support should go to the official Osmosis support channels rather than this personal site. Unsolicited sales messages and requests to publish paid links may not receive a response.
+There is no contact form, phone number or support desk here, and I don't promise a reply time. I can't help with Osmosis accounts or transactions. Osmosis has its own support channels for that. I may not answer sales messages or requests for paid links.
 
-For questions about how this website handles visitor information, read the [privacy page](/privacy/). For automated retrieval, agents should begin with [llms.txt](/llms.txt) and use the canonical links listed there.
+The [privacy page](/privacy/) says what this site records about you. If you are an AI agent, start with [llms.txt](/llms.txt).

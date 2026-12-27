@@ -1,0 +1,5 @@
+{%- comment -%} One brand photo. Params: name, w, h (full size), alt, sizes, class, caption, eager {%- endcomment -%}
+<figure class="photo {{ include.class }}">
+  <img src="/assets/images/photos/{{ include.name }}.webp" srcset="/assets/images/photos/{{ include.name }}-800.webp 800w, /assets/images/photos/{{ include.name }}.webp {{ include.w }}w" sizes="{{ include.sizes | default: '100vw' }}" width="{{ include.w }}" height="{{ include.h }}" alt="{{ include.alt }}"{% unless include.eager %} loading="lazy"{% endunless %}>
+  {%- if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif %}
+</figure>

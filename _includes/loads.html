@@ -1,0 +1,44 @@
+<section class="section" aria-labelledby="loads-title">
+  <div class="wrap">
+    <div class="section-head row">
+      <h2 id="loads-title">Same rack, different loads</h2>
+      <p>A GPU node, a validator and a web API look nothing alike in a slide deck. In the rack they are all boxes that run out of disk and page someone at 3&nbsp;a.m. Here is where they differ.</p>
+    </div>
+    <div class="plate bay">
+      <span class="unit-ear" aria-hidden="true"><i></i><i></i></span>
+      <table class="loads">
+        <caption class="sr-only">What AI agents, validators and web services need from the same infrastructure</caption>
+        <thead>
+          <tr><td></td><th scope="col">AI agents</th><th scope="col">Validators</th><th scope="col">Web services</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Compute</th><td data-load="AI agents">GPUs, bursty, expensive to leave idle</td><td data-load="Validators">Dedicated nodes, steady, never preempted</td><td data-load="Web">Cheap replicas that scale out</td></tr>
+          <tr><th scope="row">State</th><td data-load="AI agents">Agent workspaces and model weights</td><td data-load="Validators">Chain state on local NVMe, snapshots to resync</td><td data-load="Web">A database somewhere else</td></tr>
+          <tr><th scope="row">Isolation</th><td data-load="AI agents">Untrusted code, no host credentials</td><td data-load="Validators">Signing keys behind sentry nodes</td><td data-load="Web">Namespaces and network policy</td></tr>
+          <tr class="pager"><th scope="row">At 3 a.m.</th><td data-load="AI agents">An agent loops and burns the budget</td><td data-load="Validators">The node falls behind and misses blocks</td><td data-load="Web">A certificate expires</td></tr>
+        </tbody>
+      </table>
+      <div class="loads-phone">
+        <section class="load-card" aria-label="AI agents"><h3>AI agents</h3><dl>
+          <div><dt>Compute</dt><dd>GPUs, bursty, expensive to leave idle</dd></div>
+          <div><dt>State</dt><dd>Agent workspaces and model weights</dd></div>
+          <div><dt>Isolation</dt><dd>Untrusted code, no host credentials</dd></div>
+          <div class="pager"><dt>At 3 a.m.</dt><dd>An agent loops and burns the budget</dd></div>
+        </dl></section>
+        <section class="load-card" aria-label="Validators"><h3>Validators</h3><dl>
+          <div><dt>Compute</dt><dd>Dedicated nodes, steady, never preempted</dd></div>
+          <div><dt>State</dt><dd>Chain state on local NVMe, snapshots to resync</dd></div>
+          <div><dt>Isolation</dt><dd>Signing keys behind sentry nodes</dd></div>
+          <div class="pager"><dt>At 3 a.m.</dt><dd>The node falls behind and misses blocks</dd></div>
+        </dl></section>
+        <section class="load-card" aria-label="Web services"><h3>Web services</h3><dl>
+          <div><dt>Compute</dt><dd>Cheap replicas that scale out</dd></div>
+          <div><dt>State</dt><dd>A database somewhere else</dd></div>
+          <div><dt>Isolation</dt><dd>Namespaces and network policy</dd></div>
+          <div class="pager"><dt>At 3 a.m.</dt><dd>A certificate expires</dd></div>
+        </dl></section>
+      </div>
+      <span class="unit-ear" aria-hidden="true"><i></i><i></i></span>
+    </div>
+  </div>
+</section>

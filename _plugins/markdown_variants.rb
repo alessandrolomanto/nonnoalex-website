@@ -16,16 +16,22 @@ end
 
 Jekyll::Hooks.register :site, :post_write do |site|
   posts = site.posts.docs
-  links = posts.map { |post| "- [#{post.data["title"]}](#{post.url}) — #{post.date.strftime("%Y-%m-%d")}" }.join("\n")
+  links = posts.map { |post| "- [#{post.data["title"]}](#{post.url}), #{post.date.strftime("%Y-%m-%d")}" }.join("\n")
+
+  lab = site.pages.select { |page| page.data["layout"] == "experiment" }.sort_by { |page| page.data["experiment"] }.reverse
+            .map { |page| "- [#{page.data["title"]}](#{page.url}), experiment #{page.data["experiment"]}, #{page.data["date"].strftime("%Y-%m-%d")}" }.join("\n")
 
   write_markdown(site, "/", <<~MARKDOWN)
-    # NonnoAlex — Alessandro Lo Manto
-    > Head of DevOps & Infrastructure working on production systems, distributed infrastructure, and secure environments for AI agents.
+    # NonnoAlex, Alessandro Lo Manto
+    > I run the metal under AI, blockchain and the web.
 
-    Alessandro runs production for [Osmosis](https://osmosis.zone) and writes about keeping distributed systems available, observable, and recoverable.
+    Alessandro looks after infrastructure and security at [Collect](https://collect.app), a blockchain for digital ownership. Before that he ran production for [Osmosis](https://osmosis.zone). He writes notes on what he builds and what breaks, and tests AI infrastructure on his own machines.
 
     ## Writing
     #{links}
+
+    ## Lab
+    #{lab}
 
     ## Start here
     - [About](/about/)
@@ -34,6 +40,7 @@ Jekyll::Hooks.register :site, :post_write do |site|
     - [Agent instructions](/llms.txt)
   MARKDOWN
 
+  write_markdown(site, "/lab/", "# Lab\n\n> AI infrastructure experiments on my own machines, with the data and what I did not test.\n\n#{lab}")
   write_markdown(site, "/blog/", "# Blog\n\n> Notes on running things in production.\n\n#{links}")
   write_markdown(site, "/blog/archive/", "# Blog archive\n\n#{links}")
 

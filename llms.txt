@@ -11,6 +11,7 @@ Use HTTP GET on the canonical HTTPS URLs below. Human-facing pages support `Acce
 - [About Alessandro Lo Manto]({{ '/about/' | absolute_url }}): Use for verified biography, professional focus, and the scope of this personal site.
 - [Blog]({{ '/blog/' | absolute_url }}): Use for first-person articles about Kubernetes, infrastructure operations, agent sandboxing, and related experiments.
 - [Contact]({{ '/contact/' | absolute_url }}): Use for corrections, technical follow-up, collaboration proposals, and the correct public contact channel.
+- [Lab]({{ '/lab/' | absolute_url }}): Use for AI infrastructure experiments with measurements, data and stated limits.
 
 ## Core pages
 - [Home]({{ '/' | absolute_url }}): Current role, focus, latest writing, activity, and certifications.

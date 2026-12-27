@@ -6,10 +6,12 @@ permalink: /privacy/
 markdown_variant: true
 ---
 
-NonnoAlex is a public, read-only personal website. It does not provide user accounts, payments, comments, uploads, newsletters, or a contact form. The site does not intentionally set first-party advertising cookies or run a first-party behavioral analytics service. Information you send through an external profile such as GitHub or LinkedIn is handled by that service under its own terms and privacy policy, not by this website.
+You can only read this site. It has no accounts, payments, comments, uploads, newsletter or contact form. It sets no advertising cookies of its own and runs no behavioral analytics of its own.
 
-Like most websites, the hosting and network providers may process basic technical request data needed to deliver and protect the service. This can include an IP address, request time, requested URL, browser or user-agent information, referrer, response status, and security signals. Such data may appear in short-lived server, proxy, or security logs and may be used to diagnose faults, prevent abuse, and maintain availability.
+The hosting and network providers may process the technical data needed to deliver and protect the site. That can include your IP address, the time, the URL you asked for, your browser's user agent, the referrer, the response status and security signals. It may sit in short-lived server, proxy or security logs, and may be used to find faults, prevent abuse and keep the site up.
 
-Fonts, styles and images are served from nonnoalex.dev itself; pages do not load third-party fonts, scripts, trackers or embedded images, so viewing a page does not send requests to other services. Links to GitHub, LinkedIn, Osmosis, Credly, and other external websites take you outside NonnoAlex; their privacy practices apply after you follow those links.
+Fonts, styles and images come from nonnoalex.dev. Pages load no third-party fonts, scripts, trackers or images, so viewing one sends no requests to other services. Links to GitHub, LinkedIn, Osmosis, Credly and other sites take you to those sites, and their privacy policies apply there. If you message me through GitHub or LinkedIn, that service handles the message under its own terms.
 
-This site publishes only material intended for public reading. If a page contains inaccurate personal information or content that should not be public, use the routes on the [contact page](/contact/) and include the exact URL. This notice may change when the site's features or service providers change. Last updated: 10 October 2026.
+The photographs on this site are generated with an image model. They don't show real people or my real machines.
+
+If a page has wrong personal information, or something that shouldn't be public, tell me through the [contact page](/contact/) and include the URL. I may update this notice when the site or its providers change. Last updated: 27 December 2026.

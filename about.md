@@ -4,12 +4,16 @@ title: About Alessandro Lo Manto
 description: About Alessandro Lo Manto, the infrastructure engineer behind NonnoAlex.
 permalink: /about/
 markdown_variant: true
+loads: true
+photo: { name: badge, w: 720, h: 900, alt: "A conference badge on an amber lanyard with the nonnoalex logo and the name Alessandro Lo Manto" }
 ---
 
-NonnoAlex is the personal website of Alessandro Lo Manto, a Head of DevOps and Infrastructure who works on production systems for [Osmosis](https://osmosis.zone). The site is a place for practical notes about infrastructure engineering, Kubernetes, distributed systems, blockchain operations, and the emerging problems created when AI agents need real compute, durable state, isolation, and production-grade security.
+I'm Alessandro Lo Manto, an infrastructure engineer. My friends called me Nonno, Italian for grandpa, because I was the responsible one. The name stuck, and so did the job of being awake when something breaks.
 
-Alessandro's work focuses on keeping complex systems available and understandable. That includes platform design, infrastructure as code, Kubernetes operations, delivery automation, observability, workload isolation, and the less glamorous operational details that determine whether software continues working at 3 a.m. The articles here come from hands-on projects, experiments, certification study, and lessons learned while operating real services.
+I look after infrastructure and security at [Collect](https://collect.app), a blockchain for digital ownership. Before that I ran production for [Osmosis](https://osmosis.zone), a blockchain where a node that falls behind misses blocks and everyone can see it.
 
-Recent work explores secure environments for coding agents and Kubernetes-native agent platforms. Earlier writing documents cloud-native certifications and the intentionally overbuilt infrastructure behind this blog. The common thread is practical engineering: understand the failure modes, prefer boring and observable systems, automate repeatable work, and preserve a clear path for a human operator to recover when automation fails.
+These days I'm working on AI infrastructure. I run small tests on my own machines and publish them in [the lab](/lab/) with the data and the part that got worse. I've also written a Kubernetes operator for an agent platform, and a sandbox for running Claude Code with its permission prompts turned off. The second one was overkill for a single laptop. I say so in the post.
 
-For verified professional profiles, source code, and current public activity, use [GitHub](https://github.com/alessandrolomanto) and [LinkedIn](https://www.linkedin.com/in/alessandro-lo-manto-8aab34a9/). The [contact page](/contact/) explains which channel to use for questions, collaboration, and corrections.
+My taste in infrastructure is boring. I want to know how a thing fails before I depend on it, and I want a person to be able to fix it by hand when the automation doesn't.
+
+My code is on [GitHub](https://github.com/alessandrolomanto) and my work history is on [LinkedIn](https://www.linkedin.com/in/alessandro-lo-manto-8aab34a9/). If you want to write to me, the [contact page](/contact/) says which one to use.

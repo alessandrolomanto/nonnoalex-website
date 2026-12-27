@@ -1,9 +1,3 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="10" fill="#1f2125"/>
-  <rect x="10" y="13" width="44" height="16" rx="2" fill="#d9dce0"/>
-  <rect x="10" y="35" width="44" height="16" rx="2" fill="#d9dce0"/>
-  <rect x="16" y="19" width="16" height="4" rx="1" fill="#4b4f56"/>
-  <rect x="16" y="41" width="16" height="4" rx="1" fill="#4b4f56"/>
-  <circle cx="46" cy="21" r="4.5" fill="#ff9a1f"/>
-  <circle cx="46" cy="43" r="4" fill="#8b9097"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="NonnoAlex"><rect width="64" height="64" fill="#1f2125"/><g fill="#ff9a1f" transform="translate(5.6 6.4) scale(.8)"><path d="M26,10v-8h10v8z"/>
+  <path d="M61,13v28h-7.5v-20.5h-6.15l-3.85,17.5h-25l-2.5,-14l-11,-11z"/>
+  <path d="M19.5,41.5h23l7.5,20.5h-38zM31,47.5c-2.76,0 -5,2.24 -5,5c0,2.76 2.24,5 5,5c2.76,0 5,-2.24 5,-5c0,-2.76 -2.24,-5 -5,-5z"/></g></svg>

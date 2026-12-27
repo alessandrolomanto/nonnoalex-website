@@ -8,7 +8,9 @@ permalink: /sitemap.xml
   <url><loc>{{ '/about/' | absolute_url }}</loc></url>
   <url><loc>{{ '/contact/' | absolute_url }}</loc></url>
   <url><loc>{{ '/privacy/' | absolute_url }}</loc></url>
-  <url><loc>{{ '/blog/' | absolute_url }}</loc></url>
+  <url><loc>{{ '/lab/' | absolute_url }}</loc></url>
+{% assign experiments = site.pages | where: "layout", "experiment" %}{% for e in experiments %}  <url><loc>{{ e.url | absolute_url }}</loc></url>
+{% endfor %}  <url><loc>{{ '/blog/' | absolute_url }}</loc></url>
   <url><loc>{{ '/blog/archive/' | absolute_url }}</loc></url>
 {% for post in site.posts %}  <url>
     <loc>{{ post.url | absolute_url }}</loc>

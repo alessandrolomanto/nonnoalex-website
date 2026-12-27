@@ -6,8 +6,17 @@ layout: default
   <p class="label">nonnoalex.dev</p>
   <h1>{{ page.title }}</h1>
 </header>
-<article class="wrap">
+<article class="wrap{% if page.photo %} with-photo{% endif %}">
   <div class="prose page-prose">
     {{ content }}
   </div>
+  {%- if page.photo %}
+  {% include photo.html name=page.photo.name w=page.photo.w h=page.photo.h alt=page.photo.alt sizes="(max-width: 960px) 100vw, 40vw" %}
+  {%- endif %}
 </article>
+{%- if page.photo_wide %}
+<div class="wrap photo-end">{% include photo.html name=page.photo_wide.name w=page.photo_wide.w h=page.photo_wide.h alt=page.photo_wide.alt class="wide" %}</div>
+{%- endif %}
+{%- if page.loads %}
+{% include loads.html %}
+{%- endif %}

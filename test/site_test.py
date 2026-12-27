@@ -8,7 +8,7 @@ from html.parser import HTMLParser
 from urllib.parse import urlparse
 
 BASE = sys.argv[1].rstrip("/")
-PAGES = ["/", "/about/", "/contact/", "/privacy/", "/blog/", "/blog/archive/"]
+PAGES = ["/", "/about/", "/contact/", "/privacy/", "/blog/", "/blog/archive/", "/lab/", "/lab/llm-inference-concurrency/"]
 
 
 def get(path, accept=None):

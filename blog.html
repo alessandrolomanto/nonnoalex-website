@@ -8,10 +8,11 @@ permalink: /blog/
 <header class="wrap page-head">
   <p class="label">Rack 01 · {{ site.posts | size }} units</p>
   <h1>Notes</h1>
-  <p>Everything I have written down about running things in production, newest first.</p>
+  <p>Things I built, broke or had to study, newest first.</p>
 </header>
 
 <div class="wrap">
+  {% include photo.html name="laptop" w="1600" h="900" class="wide lab-photo" eager="1" alt="A closed graphite laptop on an amber desk, with the moka pot logo painted on its lid" %}
   <div class="rack notes-rack">
     <ol class="units" aria-label="All notes">
       {%- assign u = 42 -%}{%- assign i = 0 -%}
