@@ -10,6 +10,8 @@ experiment: "02"
 date: 2026-12-16
 workload: ai
 slot: inference concurrency
+question: Two clients call at once. Should the second one wait?
+answer: "No, not for short requests. With two slots the slower request finished 44.1% sooner. The faster one took 11.5% longer, and each slot had half the context."
 chart:
   title: Mean request latency, seconds
   max: 2.964

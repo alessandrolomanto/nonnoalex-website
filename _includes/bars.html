@@ -1,0 +1,13 @@
+  <figure class="bars">
+    <figcaption>{{ include.chart.title }}</figcaption>
+    {%- for g in include.chart.groups %}
+    <div class="bars-group{% if g.live %} live{% endif %}">
+      <{{ include.tag }}>{{ g.name }}</{{ include.tag }}>
+      <dl>
+        {%- for b in g.bars %}
+        <div><dt>{{ b.name }}</dt><dd><i style="width:{{ b.value | times: 100.0 | divided_by: include.chart.max }}%" aria-hidden="true"></i><span>{{ b.value }}</span></dd></div>
+        {%- endfor %}
+      </dl>
+    </div>
+    {%- endfor %}
+  </figure>

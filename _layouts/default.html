@@ -25,9 +25,9 @@
     <a href="/" class="nav-name">NonnoAlex</a>
     <nav class="site-nav" aria-label="Main">
       <ul>
+        <li><a href="/lab/"{% if page.url contains '/lab/' %} aria-current="page"{% endif %}>Lab</a></li>
         <li><a href="/blog/"{% if page.url contains '/blog/' or page.layout == 'post' %} aria-current="page"{% endif %}>Notes</a></li>
         <li><a href="/about/"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a></li>
-        <li><a href="/lab/"{% if page.url contains '/lab/' %} aria-current="page"{% endif %}>Lab</a></li>
         <li><a href="/contact/"{% if page.url == '/contact/' %} aria-current="page"{% endif %}>Contact</a></li>
       </ul>
     </nav>

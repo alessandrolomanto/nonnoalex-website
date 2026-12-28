@@ -10,14 +10,26 @@ permalink: /lab/
   <h1>Lab</h1>
   <p>I test AI infrastructure on my own machines. Each experiment has the data, what got worse, and what I did not test.</p>
 </header>
+{%- assign latest = experiments | first %}
+<section class="wrap lab-latest" aria-labelledby="latest-title">
+  <div>
+    <p class="label">Experiment {{ latest.experiment }} · {{ latest.date | date: "%Y.%m.%d" }}</p>
+    <h2 id="latest-title">{{ latest.question | default: latest.title }}</h2>
+    <p>{{ latest.answer | default: latest.description }}</p>
+    <a class="action" href="{{ latest.url | relative_url }}">Read the experiment</a>
+  </div>
+  {% include bars.html chart=latest.chart tag="h3" %}
+</section>
 <div class="wrap">
-  {% include photo.html name="server" w="1600" h="900" class="wide lab-photo" eager="1" alt="An open rack server with two graphics cards on a workbench" caption="Generated image, not the machine I test on. Each experiment lists its real hardware." %}
+  {%- if experiments.size > 1 %}
   <div class="rack notes-rack">
-    <ol class="units" aria-label="Experiments">
-      {%- for e in experiments %}
+    <ol class="units" aria-label="Earlier experiments">
+      {%- for e in experiments offset:1 %}
       {%- assign d = e.date | date: "%Y.%m.%d" -%}{%- assign s = "experiment " | append: e.experiment | append: " · " | append: e.slot %}
       <li>{% include unit.html title=e.title url=e.url workload=e.workload slot=s meta=d live="1" i=forloop.index0 %}</li>
       {%- endfor %}
     </ol>
   </div>
+  {%- endif %}
+  {% include photo.html name="server" w="1600" h="900" class="wide lab-photo" alt="An open rack server with two graphics cards on a workbench" caption="Generated image, not the machine I test on. Each experiment lists its real hardware." %}
 </div>

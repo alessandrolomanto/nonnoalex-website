@@ -457,7 +457,7 @@ a:hover { text-decoration-thickness: 2px; }
 .bars { font-size: var(--t-read); max-width: 68ch; margin: var(--s-6) auto 0; }
 .bars figcaption { font: 600 var(--t-label)/1.4 var(--display); letter-spacing: .13em; text-transform: uppercase; color: var(--ink-2); }
 .bars-group { margin-top: var(--s-5); }
-.bars-group h2 { font: 700 var(--t-h3)/1.1 var(--display); }
+.bars-group :is(h2, h3) { font: 700 var(--t-h3)/1.1 var(--display); }
 .bars-group dl { margin: var(--s-2) 0 0; }
 .bars-group dl > div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); align-items: center; gap: var(--s-3); padding-block: 3px; }
 .bars-group dt { font-size: var(--t-small); color: var(--ink-2); }
@@ -554,3 +554,9 @@ html { scroll-padding-top: 80px; }
 .site-footer ul { justify-content: center; }
 @media (min-width: 961px) and (max-aspect-ratio: 5/4) { .open > img { height: 48svh; } }
 .racked-side > p + p { margin-bottom: var(--s-6); }
+.lab-latest { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-6) 8%; align-items: center; margin-bottom: clamp(56px, 7vw, 104px); }
+.lab-latest h2 { margin-top: var(--s-3); font: 700 var(--t-h2)/1 var(--display); text-wrap: balance; }
+.lab-latest > div > p:not(.label) { margin-top: var(--s-4); max-width: 46ch; }
+.lab-latest .action { margin-top: var(--s-5); }
+.lab-latest .bars { width: 100%; margin: 0; padding: var(--s-5); background: var(--sheet); border-radius: var(--r-cabinet); }
+@media (max-width: 760px) { .lab-latest { grid-template-columns: 1fr; } .open > img { height: 36svh; } }

@@ -17,19 +17,7 @@ layout: default
     </div>
   </header>
   {%- if page.chart %}
-  <figure class="bars">
-    <figcaption>{{ page.chart.title }}</figcaption>
-    {%- for g in page.chart.groups %}
-    <div class="bars-group{% if g.live %} live{% endif %}">
-      <h2>{{ g.name }}</h2>
-      <dl>
-        {%- for b in g.bars %}
-        <div><dt>{{ b.name }}</dt><dd><i style="width:{{ b.value | times: 100.0 | divided_by: page.chart.max }}%" aria-hidden="true"></i><span>{{ b.value }}</span></dd></div>
-        {%- endfor %}
-      </dl>
-    </div>
-    {%- endfor %}
-  </figure>
+  {% include bars.html chart=page.chart tag="h2" %}
   {%- endif %}
   <div class="prose">
     {{ content }}
