@@ -5,7 +5,6 @@ description: "Lab experiment 02: what a second llama.cpp slot does to latency an
 permalink: /lab/llm-inference-concurrency/
 markdown_variant: true
 image: /assets/images/photos/monitor.jpg
-photo: { name: posters, w: 1600, h: 900, alt: "Two posters on a wall. One says Go to bed, the coffee's on. The other shows this experiment's four latencies as bars." }
 experiment: "02"
 date: 2026-12-16
 workload: ai
